@@ -1,0 +1,180 @@
+
+
+# Bit Manipulation Operations
+
+Bit manipulation involves performing operations directly on the **binary representation of integers**. These operations are fast because they work at the **bit level in hardware**.
+
+## 1. AND (`&`)
+
+Performs logical AND on corresponding bits.
+
+1 & 1 = 1
+1 & 0 = 0
+0 & 1 = 0
+0 & 0 = 0
+
+Example:
+
+5 & 3
+101
+011
+---
+001 = 1
+
+**Properties**
+
+* `x & 0 = 0`
+* `x & 1 = x` (only for last bit)
+* Used to **check a bit**
+* `x & (x-1)` removes the **lowest set bit**
+
+Example:
+
+12 = 1100
+11 = 1011
+1100 & 1011 = 1000
+
+---
+
+## 2. OR (`|`)
+
+Performs logical OR on bits.
+
+1 | 1 = 1
+1 | 0 = 1
+0 | 1 = 1
+0 | 0 = 0
+
+Example:
+
+5 | 3
+101
+011
+---
+111 = 7
+
+**Properties**
+
+* `x | 0 = x`
+* `x | x = x`
+* Used to **set a bit**
+
+Example:
+
+x | (1 << k)  → sets kth bit
+
+---
+
+## 3. XOR (`^`)
+
+Outputs 1 when bits are different.
+
+1 ^ 1 = 0
+1 ^ 0 = 1
+0 ^ 1 = 1
+0 ^ 0 = 0
+
+Example:
+
+5 ^ 3
+101
+011
+---
+110 = 6
+
+**Properties**
+
+* `x ^ 0 = x`
+* `x ^ x = 0`
+* `x ^ y ^ y = x`
+*  a^b^c^d=d^b^c^a (order doesn't matter)
+* Used in **finding unique element problems**
+* Used for **swapping numbers**
+
+Example swap:
+
+a = a ^ b
+b = a ^ b
+a = a ^ b
+
+---
+
+## 4. NOT (`~`)
+
+Flips all bits.
+
+Example:
+
+~5
+5  = 00000101
+~5 = 11111010
+
+In signed integers this results in **two’s complement negative values**.
+
+Property:
+
+~x = -(x+1)
+
+---
+
+## 5. Left Shift (`<<`)
+
+Shifts bits to the left.
+
+Example:
+
+5 << 1
+101 → 1010 = 10
+
+Property:
+
+x << n = x × 2ⁿ
+
+---
+
+## 6. Right Shift (`>>`)
+
+Shifts bits to the right.
+
+Example:
+
+10 >> 1
+1010 → 0101 = 5
+
+Property:
+
+x >> n = x / 2ⁿ
+
+(for positive numbers)
+
+---
+
+# Common Bit Tricks
+
+### Check if number is even
+
+x & 1
+
+### Check if power of two
+
+x & (x-1) == 0
+
+### Set kth bit
+
+x | (1 << k)
+
+### Clear kth bit
+
+x & ~(1 << k)
+
+### Toggle kth bit
+
+x ^ (1 << k)
+
+---
+
+# Advantages
+
+* Very **fast operations**
+* Used in **competitive programming**
+* Useful in **cryptography, graphics, and low-level programming**

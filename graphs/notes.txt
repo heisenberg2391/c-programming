@@ -1,0 +1,5 @@
+a graph is a bipartite graph if its vertices can be divided into two disjoint and independent sets U and V 
+such that every edge connects a vertex in U to one in V. In other words, there are no edges that connect vertices within the same set.
+means we can color the graph using two colors such that no two adjacent vertices share the same color.
+To check if a graph is bipartite, we can use either Depth-First Search (DFS) or Breadth-First Search (BFS) to try to color the graph
+using two colors. Also it can be checked using the property that a graph is bipartite if and only if it does not contain any odd-length cycles.

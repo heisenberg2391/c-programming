@@ -1,0 +1,32 @@
+types of data types-primitive, userdefined and derived
+primitive-1. integral-int, unsigned int(positive integers) and char
+2.floating point-float and double
+3. bool
+userdefined-cnum, structure, union, class
+derived-array,pointer,reference 
+
+size of int is 2-4 bytes, float 4 bytes, double 8 bytes, char 1 byte, bool 1 byte 1 byte has 8 bits, the leftmost is reserved for sign (1 negative,
+0 positive) so size of 2 bytes is -2^15 to 2^15-1, but the range of float is -3.4x10^38 to 3.4x10^38. range of double is -1.7x10^38 to 1.7x10^38
+characters are represented by ascii values, A-65,a-97,0-48
+modifiers-unsigned and long
+unsigned means only positive value, for example unsigned integer range is 0-(2^33-1), unsigned only for int and char
+long int-8bytes, long double-10 bytes
+
+How data is stored??
+int a=8; it is 1000 in binary which is 4bits int size is 4 bytes=32 bits so it stores 28zeroes1000
+in char we have ascii values a=97 which is then converted to binary
+
+TypeCasting:
+if we write int a='a'; then we get ascii value of a ; char a=98 give b
+
+Negative numbers;
+if first bit is 0 then positive if 1 then negative example -5 , binary of 5 is 101 so 0....101 then take 2's complement and store
+
+1's complement and 2's complement:-
+1st complement is when we change all 1 to 0 and vice versa, 2's complement- add 1 to 1's complement
+for ex- 11..011, 1st digit is negative so we take 1st compliment and add 1 it comes 00..101, which is 5 so it is -5
+
+Decimal to Binary:-
+divide by 2, store remainder, repeat until 0, reverse the answer
+ex- 25- 10011 reverse=11001 is binary, 2^0+0+0+2^3+2^4
+

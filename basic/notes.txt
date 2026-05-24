@@ -1,0 +1,1 @@
+cin doesnt read enter, tab, or space. so we use cin.get()

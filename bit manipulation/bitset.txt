@@ -1,0 +1,27 @@
+**`bitset<N>` (C++ STL)**
+
+* `bitset<N>` is a fixed-size container that stores **N bits (0 or 1)** efficiently.
+* Defined in the **`<bitset>`** header.
+* Size **must be known at compile time**.
+
+Example:
+
+```cpp
+#include <bitset>
+
+bitset<8> b;
+b[2] = 1;       // set bit, 2 from right side. 0-indexed
+b <<= 1;        // left shift
+b |= (b << 3);  // bitwise operations
+```
+
+Common operations:
+
+* `b[i]` → access bit
+* `b.set()` / `b.reset()` / `b.flip()`
+* `b.count()` → number of 1s
+* `b.test(i)` → check bit
+* Supports `<<`, `>>`, `&`, `|`, `^`
+
+**Use case:** efficient bit manipulation and problems like subset-sum DP.
+Note-dont do if(b&(1<<x)) because b and int are different bits so it wont work here, just do if(b[x])(x from right side)

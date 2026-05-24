@@ -1,0 +1,46 @@
+{
+    "Competitive Programming Template": {
+        "scope": "cpp",
+        "prefix": "cd",
+        "body": [
+            "#include<bits/stdc++.h>",
+            "using namespace std;",
+            "#define ll long long",
+            "",
+            "void solve()",
+            "{",
+            "    $1",
+            "}",
+            " ",
+            "int main()",
+            "{",
+            "    ios_base::sync_with_stdio(false);",
+            "    cin.tie(NULL);",
+            "    int tc;cin>>tc;",
+            "    while(tc--)",
+            "    {",
+            "        solve();",
+            "    }",
+            "    return 0;",
+            "}"
+        ],
+        "description": "Basic CP template with test cases"
+    },
+
+    "Power Function Template": {
+        "scope": "cpp",
+        "prefix": "cdpower",
+        "body": [
+            "ll power(ll a, ll b) {",
+            "    ll result = 1;",
+            "    while (b) {",
+            "        if (b & 1) result = (result * a) % mod;",
+            "        a = (a * a) % mod;",
+            "        b >>= 1;",
+            "    }",
+            "    return result;",
+            "}"
+        ],
+        "description": "Power function with modulo"
+    }
+}

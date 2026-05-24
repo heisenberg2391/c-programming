@@ -1,0 +1,168 @@
+🔥 C++ LAMBDA FUNCTION NOTES (Complete Guide)
+
+Below every example is executable and minimal.
+
+1️⃣ Basic Lambda
+// Syntax:
+// [capture] (parameters) -> return_type { body };
+
+auto add = [](int a, int b) -> int {
+    return a + b;
+};
+
+cout << add(2, 3); // 5
+
+2️⃣ Auto Return Type Deduction (no → return_type)
+auto mul = [](int a, int b) { 
+    return a * b; // return type deduced as int
+};
+
+cout << mul(3, 4); // 12
+
+3️⃣ Capture Types
+✔ Capture Nothing
+auto f = [](){ cout << "Hi"; };
+
+✔ Capture All by Value [=]
+int x = 10;
+auto show = [=](){ cout << x; }; // x copied
+x = 20;
+show(); // prints 10
+
+✔ Capture All by Reference [&]
+int x = 10;
+auto show = [&](){ cout << x; }; 
+x = 20;
+show(); // prints 20
+
+✔ Capture Specific Variables
+int a = 5, b = 10;
+
+auto f1 = [a]() { cout << a; }; // only a by value  
+auto f2 = [&b]() { cout << b; }; // only b by reference
+
+✔ Mixed Captures
+int x = 5, y = 10;
+
+auto f = [=, &y]() {  // x captured by value, y by reference
+    cout << x << " " << y;
+};
+
+4️⃣ Mutable Lambda (modify captured-by-value)
+
+Normally captured-by-value variables are read-only.
+
+Use mutable to modify the copy:
+
+int x = 10;
+
+auto f = [x]() mutable {
+    x++;        // allowed because mutable
+    cout << x;  // prints 11
+};
+
+f();
+cout << x; // original x is still 10
+
+5️⃣ Init Capture (C++14)
+
+Allows constructing variables inside capture list.
+
+int a = 10;
+
+auto f = [y = a + 5]() { 
+    cout << y;  // prints 15
+};
+
+6️⃣ Lambda with auto Parameters (Generic Lambda, C++14)
+auto print = [](auto x) {
+    cout << x;
+};
+
+print(5);     // int
+print(3.14);  // double
+print("yo");  // string
+
+7️⃣ Lambda Returning Another Lambda
+auto makeAdder = [](int add){
+    return [=](int x){ return x + add; };
+};
+
+auto add5 = makeAdder(5);
+cout << add5(10); // 15
+
+8️⃣ Storing Lambdas in std::function
+std::function<int(int,int)> fn = [](int a, int b) {
+    return a + b;
+};
+
+cout << fn(2,3);
+
+9️⃣ Recursive Lambdas (important!)
+
+Use Y-combinator style with auto &&self.
+
+auto dfs = [&](auto &&dfs, int u) -> void {
+    cout << u << " ";
+    for (int v : adj[u]) dfs(dfs, v);
+};
+
+dfs(dfs, 1);
+
+
+Why we need -> void?
+
+Because lambda returns itself and compiler cannot deduce return type.
+
+🔟 Lambdas Inside Algorithms
+vector<int> v = {1, 2, 3, 4, 5};
+
+int sum = 0;
+for_each(v.begin(), v.end(), [&](int x){
+    sum += x;
+});
+
+cout << sum; // 15
+
+1️⃣1️⃣ Sorting with Lambda
+sort(v.begin(), v.end(), [](int a, int b){
+    return a > b; // descending order
+});
+
+1️⃣2️⃣ Filtering / Removing
+v.erase(remove_if(v.begin(), v.end(), [](int x){
+    return x % 2 == 0; // remove evens
+}), v.end());
+
+1️⃣3️⃣ Capture this in Classes
+class A {
+public:
+    int x = 10;
+    void show() {
+        auto f = [this](){ cout << x; };
+        f(); // prints 10
+    }
+};
+
+1️⃣4️⃣ Lambda as Comparator for Priority Queue
+auto cmp = [](int a, int b){
+    return a > b;
+};
+
+priority_queue<int, vector<int>, decltype(cmp)> pq(cmp);
+
+1️⃣5️⃣ Lambda in Maps / Custom Key Compare
+auto cmp = [](int a, int b){ return a > b; };
+
+map<int, string, decltype(cmp)> mp(cmp);
+
+🎯 Summary Table
+Capture	Meaning
+[]	capture nothing
+[=]	capture everything by value
+[&]	capture everything by reference
+[x]	capture x by value
+[&x]	capture x by reference
+[=,&x]	everything by value, x by reference
+[&,x]	everything by reference, x by value
+[x = expr]	init-capture

@@ -1,0 +1,22 @@
+1. arithmetic operators - +,-,*,/,% //% is called mod, *-astrik
+2. relational - <,<=,>,>=,==,!=
+3. logical - &&,||,! //logical and, logical or and logical not
+4. bitwise - &,|,~.^ //and, or, not, xor
+    it works on bit level 
+    example a=2, b=3 if we write a & b, 2 is 10 and 3 is 11, 10
+                                                             11
+                                                             10, so output is 2
+    and:- 0&0=0, 0&1=0,1&1=1,1&0=0
+    or:- koi bhi ek 1 to 1       
+    not:- 0 ka 1 and 1 ka 0    
+    xor:- 0^0=0, 0^1=1, 1^0=1, 1^1=0     
+
+    ____Left Shift-<< :- 5<<1 , 5 is 00..101, 5<<1 is 00..1010 which is 10(5*2), left shift 4 by 4 is 64(4*2^4), not true for very large
+     numbers it becomes negative like 01...01         
+    Right Shift- >> :- shift right, 5>>2 is 1( divide 5 by 2*2 and ans is quotient)     
+
+    ____Increment and Decrement operator 
+    i=i+1 can be written as i++ or i+=1
+    i++ is post increment and ++i is pre increment < -- for Decrement
+    post increment means increase after that line, i=4, a=i++ means a is 4 but from now on i is 5                      
+

@@ -1,0 +1,4 @@
+rules of writing variables
+1. not start with number
+2. no spaces
+3.include alphabet number or _

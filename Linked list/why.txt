@@ -1,0 +1,16 @@
+we cant expand array, there are vectors for 
+dynamic size but they make new memory storage 
+and copy the data which must take some time 
+so linked list is introduced which can grow and 
+shrink in runtime, insertion and deletion without 
+deletion of elements
+
+Linked list is collection of nodes
+a node has data and a pointer pointing 
+to next node
+
+Types-
+1. singly LL
+2. Doubly
+3. Circular
+4. Circular doubly
